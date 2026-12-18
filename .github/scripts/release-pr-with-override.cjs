@@ -1,7 +1,6 @@
 // Opens or updates the release pull request in manifest mode with a version override.
 // The release-please action only honours `release-as` outside manifest mode, so this
 // uses the library's manifest API, which keeps the configured extra-file updates.
-const { appendFileSync } = require('node:fs');
 const { GitHub, Manifest } = require('release-please');
 
 async function main() {
@@ -29,7 +28,6 @@ async function main() {
     throw new Error(`Release pull request "${pr.title}" does not carry the requested version ${releaseAs}.`);
   }
   console.log(`Release pull request #${pr.number} on ${pr.headBranchName}`);
-  appendFileSync(process.env.GITHUB_OUTPUT, `pr_branch=${pr.headBranchName}\n`);
 }
 
 main().catch((error) => {
