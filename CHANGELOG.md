@@ -9,6 +9,15 @@ For historical release notes prior to the consolidated changelog, see the packag
 
 <!-- changelog -->
 
+## [5.3.0-rc.1](https://github.com/richardwerkman/stryker-net/compare/dotnet-stryker@5.2.0...dotnet-stryker@5.3.0-rc.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **Cli:** parameter conflicting for wrong reasons ([#4064](https://github.com/richardwerkman/stryker-net/issues/4064)) ([82aca72](https://github.com/richardwerkman/stryker-net/commit/82aca720d0d650a5069fbe252f785c15d28f0769))
+* **mutator:** mutate implicit array creation expressions ([#3694](https://github.com/richardwerkman/stryker-net/issues/3694)) ([0b22f5d](https://github.com/richardwerkman/stryker-net/commit/0b22f5d9390d0e8f13aa971c3ff09a1af3b9d9f2))
+* **vstest:** NUnit ignored test triggering fake timeouts with VsTest ([#4040](https://github.com/richardwerkman/stryker-net/issues/4040)) ([4057be5](https://github.com/richardwerkman/stryker-net/commit/4057be5506953c4b11a13247be7232fce6d60850)), refs [#4017](https://github.com/richardwerkman/stryker-net/issues/4017)
+
 ## [5.2.0](https://github.com/stryker-mutator/stryker-net/compare/dotnet-stryker@5.1.0...dotnet-stryker@5.2.0) (2026-11-29)
 
 
