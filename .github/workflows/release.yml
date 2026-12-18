@@ -187,5 +187,7 @@ jobs:
         id: login
         with:
           user: ${{ vars.NUGET_USER }}
+          token-service-url: https://int.nugettest.org/api/v2/token
+          audience: https://int.nugettest.org
       - name: Push packages to NuGet
         run: dotnet nuget push artifacts/*.nupkg --api-key '${{ steps.login.outputs.NUGET_API_KEY }}' --source https://apiint.nugettest.org/v3/index.json --skip-duplicate
