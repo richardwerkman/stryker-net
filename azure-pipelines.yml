@@ -23,8 +23,8 @@ pr:
     - '.github/*'
 
 variables:
-  PackageVersion: '5.3.0-rc.1'  # x-release-please-version
-  VersionBuildNumber: $[counter('5.3.0-rc.1', 1)]  # x-release-please-version
+  PackageVersion: '5.3.1-rc.1'  # x-release-please-version
+  VersionBuildNumber: $[counter('5.3.1-rc.1', 1)]  # x-release-please-version
   NUGET_PACKAGES: $(Pipeline.Workspace)/.nuget/packages
   LibManCacheWindows: $(USERPROFILE)/.librarymanager/cache
   LibManCacheMacLinux: $(HOME)/.librarymanager/cache

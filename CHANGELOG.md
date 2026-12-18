@@ -9,6 +9,13 @@ For historical release notes prior to the consolidated changelog, see the packag
 
 <!-- changelog -->
 
+## [5.3.1-rc.1](https://github.com/richardwerkman/stryker-net/compare/dotnet-stryker@5.3.0-rc.1...dotnet-stryker@5.3.1-rc.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* autodetect test ([f142875](https://github.com/richardwerkman/stryker-net/commit/f1428757ecd5d7f2bb7ce0164c287a5501e2882c))
+
 ## [5.3.0-rc.1](https://github.com/richardwerkman/stryker-net/compare/dotnet-stryker@5.2.0...dotnet-stryker@5.3.0-rc.1) (2026-12-18)
 
 
