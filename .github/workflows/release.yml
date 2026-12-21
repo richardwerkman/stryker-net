@@ -52,17 +52,35 @@ jobs:
           permission-pull-requests: write
       # The action ignores release-as in manifest mode, so a version override
       # goes through the manifest API instead (extra-files are preserved).
-      - name: Checkout script
-        if: github.event_name == 'workflow_dispatch' && inputs.version != ''
+      - name: Checkout
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          sparse-checkout: .github/scripts
+          sparse-checkout: |
+            .github/scripts
+            .release-please-manifest.json
+      # Release-please keeps the prerelease suffix when it bumps (5.3.1-rc.1 becomes
+      # 5.3.2-rc.1). After a prerelease, an empty version input therefore graduates
+      # the prerelease to its stable version (5.3.1-rc.1 becomes 5.3.1).
+      - name: Resolve version
+        id: resolve
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          current=$(jq -r '.["."]' .release-please-manifest.json)
+          release_as="$INPUT_VERSION"
+          if [ -z "$release_as" ] && [[ "$current" == *-* ]]; then
+            release_as="${current%%-*}"
+            echo "::notice title=Graduating prerelease::The last release was $current, so this release uses $release_as. Enter a version to override."
+          fi
+          echo "release_as=$release_as" >> "$GITHUB_OUTPUT"
       - name: Open release PR with version override
         id: override
-        if: github.event_name == 'workflow_dispatch' && inputs.version != ''
+        if: github.event_name == 'workflow_dispatch' && steps.resolve.outputs.release_as != ''
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
-          RELEASE_AS: ${{ inputs.version }}
+          RELEASE_AS: ${{ steps.resolve.outputs.release_as }}
           TARGET_BRANCH: ${{ github.ref_name }}
         run: |
           npm install --no-save --no-package-lock release-please@17.13.0
