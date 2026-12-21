@@ -9,6 +9,13 @@ For historical release notes prior to the consolidated changelog, see the packag
 
 <!-- changelog -->
 
+## [5.3.1](https://github.com/richardwerkman/stryker-net/compare/dotnet-stryker@5.3.1-rc.1...dotnet-stryker@5.3.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* test the release approval flow ([b94433e](https://github.com/richardwerkman/stryker-net/commit/b94433e197ad69379f206893c5435dc5fd9961dd))
+
 ## [5.3.1-rc.1](https://github.com/richardwerkman/stryker-net/compare/dotnet-stryker@5.3.0-rc.1...dotnet-stryker@5.3.1-rc.1) (2026-12-18)
 
 
